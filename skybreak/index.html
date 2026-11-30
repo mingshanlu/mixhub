@@ -15,7 +15,7 @@ const GAME_VERSION="2.11.1";
 const PARAMS={
  screen:{width:393,height:852}, // iPhone 16 直向邏輯畫布比例。
  screenShake:{durationSeconds:.24,bombStrength:3,bigBossStrength:4}, // 桌機事件輕晃幅度與時間，手機不啟用。
- visual:{pixelSize:2,uiIconResolution:10,aircraftScale:1.5,backgroundScrollSpeed:12,backgroundOpacity:.82,backgroundShade:"rgba(3,7,20,.16)",backgroundFadeDistance:160,scanlineOpacity:.1,normalEnemySize:48,midEnemySize:66,smallBossWidth:122,bigBossWidth:188,bigBossHeight:126}, // 圖像顯示尺寸、背景捲動速度與亮度可在此調整。
+ visual:{pixelSize:1.5,uiIconResolution:10,aircraftScale:1.5,backgroundScrollSpeed:12,backgroundOpacity:.82,backgroundShade:"rgba(3,7,20,.16)",backgroundFadeDistance:160,scanlineOpacity:.1,normalEnemySize:48,midEnemySize:66,smallBossWidth:122,bigBossWidth:188,bigBossHeight:126}, // 圖像顯示尺寸、背景捲動速度與亮度可在此調整。
  boss:{intervalSeconds:60,scoreHealthRatio:.05,smallRadius:40,bigRadius:52,homingTurnDegreesPerSecond:85,homingMaxTurnDegrees:40,homingSeconds:1.4}, // Boss 血量 = 出現當下分數 × 5%。
  progression:{permanentPointScoreMultiplier:1.178}, // 永久點數門檻倍率，可在此調整。
  player:{aircraftWidth:60,startBottomOffset:260,initialHP:3,initialBombs:2,initialBombDamage:1,hitInvulnerability:1.5,bombInvulnerability:1}, // 起始位置距畫面底部 260px，避免被底部能力槽遮住。
