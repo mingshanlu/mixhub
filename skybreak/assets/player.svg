@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    
+    <filter id="neon-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="thruster-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur1" />
+      <feGaussianBlur stdDeviation="4" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <linearGradient id="hull-main" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3c5268" />
+      <stop offset="30%" stop-color="#6985a1" />
+      <stop offset="50%" stop-color="#8da9c4" />
+      <stop offset="70%" stop-color="#6985a1" />
+      <stop offset="100%" stop-color="#3c5268" />
+    </linearGradient>
+
+    
+    <linearGradient id="hull-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a3b4c" />
+      <stop offset="100%" stop-color="#141e28" />
+    </linearGradient>
+
+    
+    <linearGradient id="wing-left" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5a7691" />
+      <stop offset="70%" stop-color="#35495e" />
+      <stop offset="100%" stop-color="#1e2b38" />
+    </linearGradient>
+    <linearGradient id="wing-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a7691" />
+      <stop offset="70%" stop-color="#35495e" />
+      <stop offset="100%" stop-color="#1e2b38" />
+    </linearGradient>
+
+    
+    <linearGradient id="cockpit-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8f9ff" />
+      <stop offset="45%" stop-color="#00b4d8" />
+      <stop offset="100%" stop-color="#03045e" />
+    </linearGradient>
+
+    
+    <linearGradient id="flame-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="35%" stop-color="#48cae4" />
+      <stop offset="75%" stop-color="#0077b6" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#023e8a" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  
+  <g filter="url(#thruster-glow)">
+    
+    <path d="M 212,380 L 232,380 L 222,475 Z" fill="url(#flame-grad)" />
+    <path d="M 217,380 L 227,380 L 222,440 Z" fill="#ffffff" opacity="0.9" />
+    
+    <path d="M 280,380 L 300,380 L 290,475 Z" fill="url(#flame-grad)" />
+    <path d="M 285,380 L 295,380 L 290,440 Z" fill="#ffffff" opacity="0.9" />
+    
+    <path d="M 142,360 L 154,360 L 148,415 Z" fill="url(#flame-grad)" opacity="0.8" />
+    <path d="M 358,360 L 370,360 L 364,415 Z" fill="url(#flame-grad)" opacity="0.8" />
+  </g>
+
+  
+  <g stroke="#111a24" stroke-width="3" stroke-linejoin="round">
+    
+    <path d="M 225,185 L 68,300 L 68,335 L 185,335 L 220,315 Z" fill="url(#wing-left)" />
+    
+    <path d="M 287,185 L 444,300 L 444,335 L 327,335 L 292,315 Z" fill="url(#wing-right)" />
+    
+    
+    <path d="M 225,325 L 160,385 L 160,402 L 225,382 Z" fill="url(#hull-dark)" />
+    <path d="M 287,325 L 352,385 L 352,402 L 287,382 Z" fill="url(#hull-dark)" />
+  </g>
+
+  
+  <g stroke="#0e161f" stroke-width="2.5">
+    
+    <rect x="64" y="255" width="10" height="85" rx="3" fill="#4a637d" />
+    <rect x="66" y="242" width="6" height="16" fill="#00d2ff" filter="url(#neon-glow)" />
+    
+    <rect x="438" y="255" width="10" height="85" rx="3" fill="#4a637d" />
+    <rect x="440" y="242" width="6" height="16" fill="#00d2ff" filter="url(#neon-glow)" />
+
+    
+    <rect x="140" y="280" width="16" height="82" rx="4" fill="url(#hull-dark)" />
+    <rect x="356" y="280" width="16" height="82" rx="4" fill="url(#hull-dark)" />
+  </g>
+
+  
+  <g stroke="#111a24" stroke-width="3" stroke-linejoin="round">
+    
+    <path d="M 208,350 L 236,350 L 232,382 L 212,382 Z" fill="#1b2631" />
+    <path d="M 276,350 L 304,350 L 300,382 L 280,382 Z" fill="#1b2631" />
+
+    
+    <path d="M 256,42 
+             L 278,110 
+             L 294,195 
+             L 304,352 
+             L 272,368 
+             L 256,356 
+             L 240,368 
+             L 208,352 
+             L 218,195 
+             L 234,110 Z" fill="url(#hull-main)" />
+
+    
+    <path d="M 256,42 L 267,85 L 256,96 L 245,85 Z" fill="#2b3d4f" />
+    
+    
+    <path d="M 218,195 L 198,215 L 204,265 L 216,255 Z" fill="url(#hull-dark)" />
+    <path d="M 294,195 L 314,215 L 308,265 L 296,255 Z" fill="url(#hull-dark)" />
+  </g>
+
+  
+  <g>
+    
+    <path d="M 256,122 C 272,122 276,158 272,202 L 256,214 L 240,202 C 236,158 240,122 256,122 Z" fill="#182430" stroke="#0d141c" stroke-width="2.5" />
+    
+    <path d="M 256,128 C 267,128 270,158 267,196 L 256,206 L 245,196 C 242,158 245,128 256,128 Z" fill="url(#cockpit-grad)" />
+    
+    <path d="M 250,136 C 247,155 247,175 249,190" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75" />
+  </g>
+
+  
+  <g fill="none">
+    
+    <path d="M 195,230 L 115,305 L 115,332" stroke="#1e2d3b" stroke-width="2.5" />
+    <path d="M 317,230 L 397,305 L 397,332" stroke="#1e2d3b" stroke-width="2.5" />
+    <line x1="256" y1="214" x2="256" y2="354" stroke="#1e2d3b" stroke-width="2.5" />
+
+    
+    <g filter="url(#neon-glow)" stroke="#00e5ff" stroke-width="3" stroke-linecap="round">
+      
+      <path d="M 190,252 L 130,305" />
+      <path d="M 322,252 L 382,305" />
+      
+      <line x1="222" y1="280" x2="222" y2="335" />
+      <line x1="290" y1="280" x2="290" y2="335" />
+    </g>
+
+    
+    <circle cx="76" cy="322" r="3.5" fill="#ff4d6d" filter="url(#neon-glow)" />
+    <circle cx="436" cy="322" r="3.5" fill="#00f5d4" filter="url(#neon-glow)" />
+  </g>
+</svg>

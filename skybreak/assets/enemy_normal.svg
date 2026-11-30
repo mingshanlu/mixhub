@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    
+    <filter id="enemy-neon" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="enemy-thruster" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur1" />
+      <feGaussianBlur stdDeviation="3" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <linearGradient id="enemy-hull" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#221733" />
+      <stop offset="25%" stop-color="#3c2859" />
+      <stop offset="50%" stop-color="#52377a" />
+      <stop offset="75%" stop-color="#3c2859" />
+      <stop offset="100%" stop-color="#221733" />
+    </linearGradient>
+
+    
+    <linearGradient id="enemy-dark-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#140d1f" />
+      <stop offset="100%" stop-color="#291b3d" />
+    </linearGradient>
+
+    
+    <linearGradient id="enemy-wing-l" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#472f6b" />
+      <stop offset="70%" stop-color="#291a40" />
+      <stop offset="100%" stop-color="#170e24" />
+    </linearGradient>
+    <linearGradient id="enemy-wing-r" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#472f6b" />
+      <stop offset="70%" stop-color="#291a40" />
+      <stop offset="100%" stop-color="#170e24" />
+    </linearGradient>
+
+    
+    <linearGradient id="enemy-core-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7000ff" />
+      <stop offset="55%" stop-color="#ff0055" />
+      <stop offset="100%" stop-color="#ffbe0b" />
+    </linearGradient>
+
+    
+    <linearGradient id="enemy-flame" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="30%" stop-color="#ff2a85" />
+      <stop offset="75%" stop-color="#8338ec" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#3a0ca3" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  
+  <g filter="url(#enemy-thruster)">
+    
+    <path d="M 164,125 L 184,125 L 174,38 Z" fill="url(#enemy-flame)" />
+    <path d="M 169,125 L 179,125 L 174,68 Z" fill="#ffffff" opacity="0.9" />
+    
+    <path d="M 328,125 L 348,125 L 338,38 Z" fill="url(#enemy-flame)" />
+    <path d="M 333,125 L 343,125 L 338,68 Z" fill="#ffffff" opacity="0.9" />
+  </g>
+
+  
+  <g stroke="#0e0817" stroke-width="3" stroke-linejoin="round">
+    
+    <path d="M 155,112 L 357,112 L 345,138 L 167,138 Z" fill="url(#enemy-dark-metal)" />
+
+    
+    <path d="M 225,215 L 62,235 L 72,282 L 220,295 Z" fill="url(#enemy-wing-l)" />
+    
+    <path d="M 287,215 L 450,235 L 440,282 L 292,295 Z" fill="url(#enemy-wing-r)" />
+  </g>
+
+  
+  <g stroke="#0e0817" stroke-width="3" stroke-linejoin="round">
+    
+    <path d="M 162,122 L 186,122 L 192,315 L 174,335 L 156,315 Z" fill="url(#enemy-hull)" />
+    
+    <path d="M 326,122 L 350,122 L 356,315 L 338,335 L 320,315 Z" fill="url(#enemy-hull)" />
+
+    
+    <rect x="170" y="332" width="8" height="26" rx="2" fill="#1b112b" />
+    <rect x="334" y="332" width="8" height="26" rx="2" fill="#1b112b" />
+    
+    <circle cx="174" cy="360" r="3.5" fill="#ff0055" filter="url(#enemy-neon)" stroke="none" />
+    <circle cx="338" cy="360" r="3.5" fill="#ff0055" filter="url(#enemy-neon)" stroke="none" />
+  </g>
+
+  
+  <g stroke="#0e0817" stroke-width="3" stroke-linejoin="round">
+    
+    <path d="M 226,195 
+             L 286,195 
+             L 296,330 
+             L 272,415 
+             L 256,438 
+             L 240,415 
+             L 216,330 Z" fill="url(#enemy-hull)" />
+
+    
+    <path d="M 236,365 L 276,365 L 266,422 L 256,438 L 246,422 Z" fill="url(#enemy-dark-metal)" />
+    
+    
+    <rect x="251" y="434" width="10" height="18" rx="2" fill="#ff0055" stroke="none" filter="url(#enemy-neon)" />
+  </g>
+
+  
+  <g>
+    
+    <path d="M 256,238 L 278,275 L 272,338 L 256,356 L 240,338 L 234,275 Z" fill="#120a1f" stroke="#0e0817" stroke-width="2.5" />
+    
+    <path d="M 256,246 L 272,276 L 267,332 L 256,346 L 245,332 L 240,276 Z" fill="url(#enemy-core-grad)" filter="url(#enemy-neon)" />
+    
+    <path d="M 256,256 L 256,334" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+  </g>
+
+  
+  <g fill="none">
+    
+    <path d="M 156,225 L 115,242 L 115,284" stroke="#140c21" stroke-width="2.5" />
+    <path d="M 356,225 L 397,242 L 397,284" stroke="#140c21" stroke-width="2.5" />
+
+    
+    <g filter="url(#enemy-neon)" stroke-linecap="round">
+      
+      <path d="M 148,248 L 88,256" stroke="#ff007f" stroke-width="3.5" />
+      <path d="M 364,248 L 424,256" stroke="#ff007f" stroke-width="3.5" />
+      
+      <line x1="174" y1="165" x2="174" y2="295" stroke="#b5179e" stroke-width="3" />
+      <line x1="338" y1="165" x2="338" y2="295" stroke="#b5179e" stroke-width="3" />
+    </g>
+
+    
+    <circle cx="72" cy="245" r="3.5" fill="#ffbe0b" filter="url(#enemy-neon)" />
+    <circle cx="440" cy="245" r="3.5" fill="#ffbe0b" filter="url(#enemy-neon)" />
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172836" />
+      <stop offset="100%" stop-color="#091017" />
+    </linearGradient>
+
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6ef6ff" />
+      <stop offset="100%" stop-color="#123d66" />
+    </linearGradient>
+
+    
+    <linearGradient id="flame-outer-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8ef9ff" />
+      <stop offset="50%" stop-color="#00c8ff" />
+      <stop offset="100%" stop-color="#0066ff" />
+    </linearGradient>
+
+    
+    <linearGradient id="flame-inner-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#bdf9ff" />
+      <stop offset="100%" stop-color="#38e8ff" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="url(#bg-grad)" stroke="url(#border-grad)" stroke-width="18" />
+
+  
+  <path d="M 256,88 
+           C 286,144 358,196 358,284 
+           C 358,364 312,416 256,416 
+           C 200,416 154,364 154,284 
+           C 154,244 172,208 194,182 
+           C 192,212 206,228 220,228 
+           C 212,176 232,126 256,88 Z" fill="#00d2ff" opacity="0.24" transform="scale(1.06)" transform-origin="256 260" />
+
+  
+  <path d="M 256,92 
+           C 286,148 356,198 356,284 
+           C 356,362 310,412 256,412 
+           C 202,412 156,362 156,284 
+           C 156,246 174,210 196,184 
+           C 194,212 208,228 222,228 
+           C 214,178 234,128 256,92 Z" fill="url(#flame-outer-grad)" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+
+  
+  <path d="M 256,216 
+           C 278,248 308,276 308,324 
+           C 308,368 284,394 256,394 
+           C 228,394 204,368 204,324 
+           C 204,292 222,262 256,216 Z" fill="url(#flame-inner-grad)" />
+</svg>

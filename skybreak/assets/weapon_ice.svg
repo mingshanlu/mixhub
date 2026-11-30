@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172836" />
+      <stop offset="100%" stop-color="#091017" />
+    </linearGradient>
+
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6ef6ff" />
+      <stop offset="100%" stop-color="#123d66" />
+    </linearGradient>
+
+    
+    <linearGradient id="ice-shard-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#b5f8ff" />
+      <stop offset="100%" stop-color="#1ea8ff" />
+    </linearGradient>
+
+    
+    <linearGradient id="ice-trail-grad" gradientUnits="userSpaceOnUse" x1="256" y1="150" x2="256" y2="404">
+      <stop offset="0%" stop-color="#a8f9ff" stop-opacity="0.88" />
+      <stop offset="65%" stop-color="#29b6f6" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#0055cc" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="url(#bg-grad)" stroke="url(#border-grad)" stroke-width="18" />
+
+  
+  <g stroke="url(#ice-trail-grad)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 126,228 L 256,396 L 386,228" stroke-width="22" />
+    <line x1="256" y1="164" x2="256" y2="396" stroke-width="24" />
+  </g>
+
+  
+  
+  <g transform="translate(126, 224) rotate(-26)">
+    <polygon points="0,-54 30,0 0,46 -30,0" fill="url(#ice-shard-grad)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+    
+    <polygon points="0,-46 -22,0 0,0" fill="#ffffff" opacity="0.7" />
+  </g>
+
+  
+  <g transform="translate(256, 162)">
+    <polygon points="0,-62 34,0 0,52 -34,0" fill="url(#ice-shard-grad)" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round" />
+    
+    <polygon points="0,-53 -25,0 0,0" fill="#ffffff" opacity="0.75" />
+  </g>
+
+  
+  <g transform="translate(386, 224) rotate(26)">
+    <polygon points="0,-54 30,0 0,46 -30,0" fill="url(#ice-shard-grad)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+    
+    <polygon points="0,-46 -22,0 0,0" fill="#ffffff" opacity="0.7" />
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172836" />
+      <stop offset="100%" stop-color="#091017" />
+    </linearGradient>
+
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6ef6ff" />
+      <stop offset="100%" stop-color="#123d66" />
+    </linearGradient>
+
+    <radialGradient id="bullet-grad" cx="38%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#5ff2ff" />
+      <stop offset="100%" stop-color="#0077ff" />
+    </radialGradient>
+
+    <linearGradient id="tail-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38e8ff" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#0077ff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="url(#bg-grad)" stroke="url(#border-grad)" stroke-width="18" />
+
+  
+  <path d="M 206,245 L 306,245 L 284,418 L 228,418 Z" fill="url(#tail-grad)" />
+
+  
+  <path d="M 164,174 Q 256,112 348,174" fill="none" stroke="#8ef9ff" stroke-width="14" stroke-linecap="round" />
+
+  
+  <circle cx="256" cy="238" r="68" fill="#00d2ff" opacity="0.28" />
+  <circle cx="256" cy="238" r="54" fill="url(#bullet-grad)" stroke="#ffffff" stroke-width="6" />
+  <circle cx="234" cy="216" r="14" fill="#ffffff" opacity="0.85" />
+</svg>

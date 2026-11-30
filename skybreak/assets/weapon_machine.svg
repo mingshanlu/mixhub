@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172836" />
+      <stop offset="100%" stop-color="#091017" />
+    </linearGradient>
+
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6ef6ff" />
+      <stop offset="100%" stop-color="#123d66" />
+    </linearGradient>
+
+    
+    <linearGradient id="mg-bullet-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#5ff2ff" />
+      <stop offset="100%" stop-color="#0077ff" />
+    </linearGradient>
+
+    
+    <linearGradient id="mg-stream-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38e8ff" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#0077ff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="url(#bg-grad)" stroke="url(#border-grad)" stroke-width="18" />
+
+  
+  <rect x="164" y="130" width="52" height="300" rx="26" fill="url(#mg-stream-grad)" />
+  <rect x="296" y="130" width="52" height="300" rx="26" fill="url(#mg-stream-grad)" />
+
+  
+  <g fill="url(#mg-bullet-grad)" stroke="#ffffff" stroke-width="4.5">
+    
+    <rect x="172" y="102" width="36" height="72" rx="18" />
+    
+    <rect x="172" y="214" width="36" height="72" rx="18" />
+    
+    <rect x="172" y="326" width="36" height="72" rx="18" />
+  </g>
+
+  
+  <g fill="url(#mg-bullet-grad)" stroke="#ffffff" stroke-width="4.5">
+    
+    <rect x="304" y="102" width="36" height="72" rx="18" />
+    
+    <rect x="304" y="214" width="36" height="72" rx="18" />
+    
+    <rect x="304" y="326" width="36" height="72" rx="18" />
+  </g>
+
+  
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="190" cy="122" r="7" />
+    <circle cx="190" cy="234" r="7" />
+    <circle cx="190" cy="346" r="7" />
+    <circle cx="322" cy="122" r="7" />
+    <circle cx="322" cy="234" r="7" />
+    <circle cx="322" cy="346" r="7" />
+  </g>
+</svg>
