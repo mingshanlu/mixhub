@@ -25,12 +25,12 @@ gtag('js', new Date());
 <script>
 (function(){"use strict";
 // 版號採 MAJOR.MINOR.PATCH：新功能升 MINOR，修正與平衡調整升 PATCH。
-const GAME_VERSION="2.11.12";
+const GAME_VERSION="2.11.13";
 // ===== 遊戲可調參數：秒、毫秒與畫布像素 =====
 const PARAMS={
  screen:{width:393,height:852}, // iPhone 16 直向邏輯畫布比例。
  screenShake:{durationSeconds:.24,bombStrength:3,bigBossStrength:4}, // 桌機事件輕晃幅度與時間，手機不啟用。
- visual:{pixelSize:1.5,uiIconResolution:20,aircraftScale:1.5,backgroundScrollSpeed:12,backgroundOpacity:.82,backgroundShade:"rgba(3,7,20,.16)",scanlineOpacity:.1,normalEnemySize:48,midEnemySize:66,smallBossWidth:122,bigBossWidth:188,bigBossHeight:126}, // 圖像顯示尺寸、背景捲動速度與亮度可在此調整。
+ visual:{pixelSize:1.5,uiIconResolution:20,aircraftScale:1.5,backgroundScrollSpeed:12,backgroundOpacity:.82,backgroundShade:"rgba(3,7,20,.16)",scanlineOpacity:.5,scanlineSpacing:4,scanlineDarkRatio:.65,scanlineTintRatio:.12,crtFlickerAmplitude:.035,crtFlickerSpeed:1.4,normalEnemySize:48,midEnemySize:66,smallBossWidth:122,bigBossWidth:188,bigBossHeight:126}, // 圖像顯示尺寸、背景捲動速度與亮度可在此調整。
  boss:{intervalSeconds:60,scoreHealthRatio:.05,smallRadius:40,bigRadius:52,homingTurnDegreesPerSecond:85,homingMaxTurnDegrees:40,homingSeconds:1.4}, // Boss 血量 = 出現當下分數 × 5%。
  progression:{permanentPointScoreMultiplier:1.178}, // 永久點數門檻倍率，可在此調整。
  player:{aircraftWidth:60,startBottomOffset:260,initialHP:3,initialBombs:2,initialBombDamage:1,hitInvulnerability:1.5,bombInvulnerability:1}, // 起始位置距畫面底部 260px，避免被底部能力槽遮住。
@@ -249,7 +249,7 @@ function draw(){
  drawElectricBolts();
  if(p&&p.laser>0&&p.laserUntil>now){let w=Math.max(12,PARAMS.weaponEffects.laser.width*(1+(p.laserLevel-1)*.05)),hits=laserTargets(),bottom=p.y-18;let top=0;if(p.laserLevel<6&&hits.length)top=Math.max(0,Math.min(bottom,hits[0].y+(hits[0].r||14)));let beamHeight=Math.max(0,bottom-top);x.globalAlpha=.8;x.fillStyle="#ff77ef";x.shadowColor="#ff77ef";x.shadowBlur=18;x.fillRect(p.x-w/2,top,w,beamHeight);x.globalAlpha=.35;x.fillStyle="#fff";x.fillRect(p.x-2,top,4,beamHeight);x.globalAlpha=1;x.shadowBlur=0}
  
- x.fillStyle="rgba(139,207,255,"+PARAMS.visual.scanlineOpacity+")";for(let y=0;y<H;y+=5)x.fillRect(0,y,W,1); x.restore();const out=c.getContext("2d");out.setTransform(1,0,0,1,0,0);out.imageSmoothingEnabled=false;out.clearRect(0,0,c.width,c.height);out.drawImage(pixelCanvas,0,0,c.width,c.height);tx.clearRect(0,0,W,H);for(let f of fx){if(!f.text)continue;tx.save();tx.globalAlpha=Math.max(0,f.life/f.max);tx.font="800 13px \"Fusion Pixel 10\",system-ui,sans-serif";tx.textAlign="center";tx.textBaseline="middle";tx.lineWidth=3;tx.strokeStyle="rgba(2,8,20,.95)";tx.strokeText(f.text,f.x,f.y);tx.fillStyle=f.col;tx.shadowColor=f.col;tx.shadowBlur=5;tx.fillText(f.text,f.x,f.y);tx.restore()}
+ const crt=PARAMS.visual,scan=crt.scanlineOpacity,pulse=1-Math.sin(now*crt.crtFlickerSpeed)*crt.crtFlickerAmplitude;for(let y=0;y<H;y+=crt.scanlineSpacing){x.fillStyle="rgba(0,0,0,"+(scan*crt.scanlineDarkRatio*pulse)+")";x.fillRect(0,y,W,1);if(y+2<H){x.fillStyle="rgba(92,196,255,"+(scan*crt.scanlineTintRatio)+")";x.fillRect(0,y+2,W,1)}if(y%16===0&&y+3<H){x.fillStyle="rgba(255,104,168,"+(scan*crt.scanlineTintRatio*.22)+")";x.fillRect(0,y+3,W,1)}}x.fillStyle="rgba(0,0,0,"+(scan*crt.crtFlickerAmplitude*(.5+.5*Math.sin(now*crt.crtFlickerSpeed)))+")";x.fillRect(0,0,W,H);x.restore();const out=c.getContext("2d");out.setTransform(1,0,0,1,0,0);out.imageSmoothingEnabled=false;out.clearRect(0,0,c.width,c.height);out.drawImage(pixelCanvas,0,0,c.width,c.height);tx.clearRect(0,0,W,H);for(let f of fx){if(!f.text)continue;tx.save();tx.globalAlpha=Math.max(0,f.life/f.max);tx.font="800 13px \"Fusion Pixel 10\",system-ui,sans-serif";tx.textAlign="center";tx.textBaseline="middle";tx.lineWidth=3;tx.strokeStyle="rgba(2,8,20,.95)";tx.strokeText(f.text,f.x,f.y);tx.fillStyle=f.col;tx.shadowColor=f.col;tx.shadowBlur=5;tx.fillText(f.text,f.x,f.y);tx.restore()}
 }
 function drawElectricBolts(){for(let v of bolts){let a=v.life/v.max;x.save();x.globalAlpha=a;x.lineCap="round";x.lineJoin="round";x.beginPath();v.points.forEach((q,i)=>i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y));x.strokeStyle="#27caff";x.lineWidth=4;x.shadowColor="#39cfff";x.shadowBlur=12;x.stroke();x.strokeStyle="#ffffff";x.lineWidth=1.8;x.shadowBlur=4;x.stroke();for(let q of [v.points[0],v.points[v.points.length-1]]){x.fillStyle="#d9ffff";x.shadowColor="#45e7ff";x.shadowBlur=10;x.beginPath();x.arc(q.x,q.y,3,0,6.28);x.fill()}x.restore()}}
 function drawPlayer(){
