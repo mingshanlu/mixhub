@@ -20,29 +20,31 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>即時字幕翻譯（正式版 1.0）</h1>
+  <h1>即時字幕翻譯（正式版 1.2）</h1>
   <p>在 YouTube / SmartTube 播放時即時顯示繁體中文字幕：有字幕時翻譯字幕文字，沒字幕時用 Gemini 語音翻譯（免費額度內）。只在 YouTube/SmartTube 播放時啟動，Netflix 等其他 App 不執行。</p>
+  <p>1.1 更新：繁簡轉換改用 OpenCC 詞彙級轉換（「頭髮、乾淨」這類詞不再轉錯，並套用台灣用詞）；繁中字幕預設顯示在原字幕上方，不會疊在一起，主畫面 ⑨ 可切換位置。</p>
 
-  <a class="dl" href="tv-subtitle-v1.apk" download>⬇ 下載正式版 APK</a>
+  <a class="dl" href="tv-subtitle-v12.apk" download>⬇ 下載正式版 1.2 APK</a>
   <div class="meta">
-    版本 <b>1.0</b>　檔案大小 <b>27.0 MB</b>（26,958,146 bytes）<br>
-    套件名稱 <code>com.lu.tvsub</code>　支援 Android 10 以上（ARM 32/64 位元）<br>
-    SHA-256 <code>39af8698ce0326f0ce82055619ef6fadeb4d2fd4a14a1cecfd0b5f080f789f48</code>
+    版本 <b>1.2</b>　檔案大小 <b>27.4 MB</b>（27,384,264 bytes）<br>
+    套件名稱 <code>com.lu.tvsub</code>　支援 Android 10 以上（ARM 32/64 位元），可直接覆蓋安裝 1.0<br>
+    SHA-256 <code>8dfa2f3ae4c4668756c073a57f68b9d6def10cbcc48b72db5f63d358a0bccd81</code>
   </div>
 
   <div class="card">
     <h2>安裝與設定（照順序做一次）</h2>
     <ol>
-      <li>下載 APK 安裝（瀏覽器或檔案管理員開啟）。</li>
+      <li>下載 APK 安裝（瀏覽器或檔案管理員開啟）。已裝 1.0 的可直接覆蓋，設定和 API Key 都會保留。</li>
       <li>開啟「即時字幕翻譯」→ 按 <b>① 開啟主畫面</b> → 按 <b>① 翻譯服務：未啟用</b> 啟用。</li>
       <li><b>② 讀字服務設定</b>：在無障礙設定中開啟「即時字幕翻譯－讀字服務」。</li>
       <li><b>③ 播放資訊權限</b>：在通知存取中允許「即時字幕翻譯－播放資訊」。</li>
       <li><b>④ 螢幕/聲音擷取授權</b>：按下去同意（每次電視重開機後需再授權一次）。</li>
       <li><b>⑤ 懸浮字幕權限</b>：允許「顯示在其他應用程式上層」。</li>
       <li><b>⑥ Gemini API Key</b>：到 <code>aistudio.google.com</code> → API Keys → Create API key（免費），把 Key 輸入 App 按儲存。Key 只存在這台電視，不用傳給任何人。</li>
-      <li>去 SmartTube 播一支英文字幕影片，畫面下方應出現繁體中文字幕；再播一支沒字幕的，約 25 秒後會切換語音翻譯。</li>
+      <li>去 SmartTube 播一支英文字幕影片（CC 要開著，選英文/日文原始字幕），畫面下方應出現繁體中文字幕；再播一支沒字幕的，約 25 秒後會切換語音翻譯。</li>
+      <li>繁中字幕和原字幕疊在一起時，回主畫面按 <b>⑨ 繁中字幕位置</b> 切換高度。</li>
     </ol>
-    <div class="hint">字幕樣式跟隨系統字幕設定（設定→裝置偏好設定→無障礙→字幕）。Gemini 用量：App 內建每日上限 450 次（免費上限約 500 次/日，太平洋時間午夜重置），主畫面會顯示今日用量。</div>
+    <div class="hint">1.2 更新：優先直接抓 YouTube 字幕檔翻譯並依播放進度同步（主畫面模式顯示「字幕檔翻譯」）；抓不到才退回畫面讀字/OCR，再沒有字幕才用 Gemini 語音。中文影片會自動判定不翻譯。API Key 改為按⑥跳出輸入框。字幕樣式跟隨系統字幕設定（設定→裝置偏好設定→無障礙→字幕）。Gemini 用量：App 內建每日上限 450 次（免費上限約 500 次/日，太平洋時間午夜重置），主畫面會顯示今日用量。</div>
   </div>
 
   <div class="card">
