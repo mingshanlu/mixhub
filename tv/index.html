@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>即時翻譯測試 APK 下載</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px 48px;
+    background: #101418; color: #eef2f5;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 34px; margin: 8px 0 4px; }
+  .sub { color: #9fb3c8; font-size: 17px; margin-bottom: 24px; }
+  .card {
+    background: #1a2129; border: 1px solid #2b3644; border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 18px;
+  }
+  .dl {
+    display: block; text-align: center; text-decoration: none;
+    background: #2e7d32; color: #fff; font-size: 26px; font-weight: 700;
+    padding: 20px 16px; border-radius: 12px; margin: 18px 0 8px;
+  }
+  .dl:focus, .dl:hover { background: #43a047; outline: 4px solid #a5d6a7; }
+  .meta { font-size: 15px; color: #c7d3df; word-break: break-all; }
+  .meta b { color: #fff; }
+  h2 { font-size: 21px; margin: 0 0 8px; }
+  ol, ul { margin: 6px 0 6px 22px; padding: 0; }
+  li { margin: 4px 0; font-size: 16px; }
+  code {
+    background: #0b0f13; border: 1px solid #2b3644; border-radius: 6px;
+    padding: 1px 6px; font-size: 14px; word-break: break-all;
+  }
+  .qr { text-align: center; margin-top: 10px; }
+  .qr img, .qr canvas, .qr table { margin: 0 auto; background: #fff; padding: 8px; border-radius: 8px; }
+  .hint { color: #9fb3c8; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>即時翻譯測試</h1>
+  <div class="sub">Android TV 即時字幕翻譯 — 診斷測試版（Philips 55PUH8516 / Android TV 11）</div>
+
+  <div class="card">
+    <a class="dl" href="tv-subtitle-diag.apk" download>⬇ 下載 APK 安裝</a>
+    <div class="meta">
+      版本 <b>1.0-diag</b>　檔案大小 <b>26.9 MB</b>（26,933,505 bytes）<br>
+      套件名稱 <code>com.lu.tvsub.test</code>　支援 Android 10 以上（ARM 32/64 位元）<br>
+      SHA-256 <code>5bada7c2034ce5738534eff83069bbfd947b95a27eec400933efd4b129623714</code>
+    </div>
+    <div class="qr" id="qrbox">
+      <div class="hint">用手機掃 QR Code 開啟本頁：</div>
+      <div id="qrcode"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>安裝方式</h2>
+    <ol>
+      <li>在電視上用瀏覽器開啟本頁，點上方綠色按鈕下載 APK。</li>
+      <li>下載完成後點檔案安裝。若瀏覽器下載後不能直接安裝，請改用電視 Play 商店的 <b>Downloader</b> App，輸入本頁網址開啟後再點下載按鈕。</li>
+      <li>若跳出「不明來源」阻擋：設定 → 應用程式 → 特殊存取權 → 安裝不明應用程式 → 允許你用的瀏覽器或 Downloader。</li>
+      <li>安裝完成後，在電視主畫面開啟「即時翻譯測試」。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>測試順序</h2>
+    <ol>
+      <li>按 <b>①</b> 確認懸浮字幕有出現（第一次會引導開啟「顯示在其他應用程式上方」）。</li>
+      <li>按 <b>②</b> 到無障礙設定，啟用「即時翻譯測試－讀字服務」。</li>
+      <li>去 YouTube 或 SmartTube，開英文字幕播 30 秒以上；再開日文字幕播 30 秒。</li>
+      <li>回來按 <b>③</b> 讀取播放資訊（第一次會引導允許通知存取）。</li>
+      <li>按 <b>④</b> 音訊測試 → 同意後立刻切換到影片播放（20 秒）。</li>
+      <li>按 <b>⑤</b> 畫面測試 → 切換到影片、讓字幕出現（6 秒後擷取一幀做英/日 OCR）。</li>
+      <li>按 <b>⑥</b> ML Kit 翻譯測試（首次會下載英/日模型，各約 30MB）。</li>
+      <li>按 <b>⑦</b> 顯示診斷報告，拍照傳回即可。</li>
+    </ol>
+    <div class="hint">測試目的：確認 YouTube/SmartTube 的字幕文字與播放聲音能否被讀取，決定正式版的翻譯路徑。所有測試只在本機記錄，不上傳任何資料。</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  try {
+    new QRCode(document.getElementById("qrcode"), {
+      text: window.location.href,
+      width: 160, height: 160,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } catch (e) {
+    document.getElementById("qrbox").style.display = "none";
+  }
+</script>
+</body>
+</html>
