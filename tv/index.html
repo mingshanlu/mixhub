@@ -3,107 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>即時翻譯測試 APK 下載</title>
+<title>即時字幕翻譯 - 下載</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 32px 20px 48px;
-    background: #101418; color: #eef2f5;
-    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    line-height: 1.7;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; }
-  h1 { font-size: 34px; margin: 8px 0 4px; }
-  .sub { color: #9fb3c8; font-size: 17px; margin-bottom: 24px; }
-  .card {
-    background: #1a2129; border: 1px solid #2b3644; border-radius: 14px;
-    padding: 20px 22px; margin-bottom: 18px;
-  }
-  .dl {
-    display: block; text-align: center; text-decoration: none;
-    background: #2e7d32; color: #fff; font-size: 26px; font-weight: 700;
-    padding: 20px 16px; border-radius: 12px; margin: 18px 0 8px;
-  }
-  .dl:focus, .dl:hover { background: #43a047; outline: 4px solid #a5d6a7; }
-  .meta { font-size: 15px; color: #c7d3df; word-break: break-all; }
-  .meta b { color: #fff; }
-  h2 { font-size: 21px; margin: 0 0 8px; }
-  ol, ul { margin: 6px 0 6px 22px; padding: 0; }
-  li { margin: 4px 0; font-size: 16px; }
-  code {
-    background: #0b0f13; border: 1px solid #2b3644; border-radius: 6px;
-    padding: 1px 6px; font-size: 14px; word-break: break-all;
-  }
-  .qr { text-align: center; margin-top: 10px; }
-  .qr img, .qr canvas, .qr table { margin: 0 auto; background: #fff; padding: 8px; border-radius: 8px; }
-  .hint { color: #9fb3c8; font-size: 14px; }
+  body { background:#12121a; color:#e8eaf2; font-family:"Noto Sans TC",sans-serif; margin:0; padding:32px 20px; }
+  .wrap { max-width:860px; margin:0 auto; }
+  h1 { font-size:30px; }
+  .dl { display:block; background:#2e7d32; color:#fff; text-align:center; font-size:24px; padding:20px; border-radius:12px; text-decoration:none; margin:24px 0 12px; }
+  .dl:focus { outline:4px solid #a5d6a7; }
+  .dl2 { display:block; background:#37474f; color:#fff; text-align:center; font-size:18px; padding:14px; border-radius:12px; text-decoration:none; margin:12px 0; }
+  .meta { color:#9aa3b8; font-size:15px; line-height:1.7; word-break:break-all; }
+  .card { background:#1c1f2a; border-radius:12px; padding:20px 24px; margin:20px 0; }
+  li { margin:8px 0; line-height:1.6; }
+  .hint { color:#a5d6a7; }
+  code { background:#262a38; padding:2px 6px; border-radius:6px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>即時翻譯測試</h1>
-  <div class="sub">Android TV 即時字幕翻譯 — 診斷測試版（Philips 55PUH8516 / Android TV 11）</div>
+  <h1>即時字幕翻譯（正式版 1.0）</h1>
+  <p>在 YouTube / SmartTube 播放時即時顯示繁體中文字幕：有字幕時翻譯字幕文字，沒字幕時用 Gemini 語音翻譯（免費額度內）。只在 YouTube/SmartTube 播放時啟動，Netflix 等其他 App 不執行。</p>
 
-  <div class="card">
-    <a class="dl" href="tv-subtitle-diag6.apk" download>⬇ 下載 APK 安裝</a>
-    <div class="meta">
-      版本 <b>1.0-diag6</b>　檔案大小 <b>26.9 MB</b>（26,941,697 bytes）<br>
-      套件名稱 <code>com.lu.tvsub.test</code>　支援 Android 10 以上（ARM 32/64 位元）<br>
-      SHA-256 <code>049d3afd8ca45a743d7690b55f150ae6876cfd2fd8902aab2cb6cd98bbf7732f</code>
-    </div>
-    <div class="qr" id="qrbox">
-      <div class="hint">用手機掃 QR Code 開啟本頁：</div>
-      <div id="qrcode"></div>
-    </div>
+  <a class="dl" href="tv-subtitle-v1.apk" download>⬇ 下載正式版 APK</a>
+  <div class="meta">
+    版本 <b>1.0</b>　檔案大小 <b>27.0 MB</b>（26,958,146 bytes）<br>
+    套件名稱 <code>com.lu.tvsub</code>　支援 Android 10 以上（ARM 32/64 位元）<br>
+    SHA-256 <code>39af8698ce0326f0ce82055619ef6fadeb4d2fd4a14a1cecfd0b5f080f789f48</code>
   </div>
 
   <div class="card">
-    <h2>安裝方式</h2>
+    <h2>安裝與設定（照順序做一次）</h2>
     <ol>
-      <li>在電視上用瀏覽器開啟本頁，點上方綠色按鈕下載 APK。</li>
-      <li>下載完成後點檔案安裝。若瀏覽器下載後不能直接安裝，請改用電視 Play 商店的 <b>Downloader</b> App，輸入本頁網址開啟後再點下載按鈕。</li>
-      <li>若跳出「不明來源」阻擋：設定 → 應用程式 → 特殊存取權 → 安裝不明應用程式 → 允許你用的瀏覽器或 Downloader。</li>
-      <li>安裝完成後，在電視主畫面開啟「即時翻譯測試」。同套件可直接覆蓋舊版，不用先移除。</li>
+      <li>下載 APK 安裝（瀏覽器或檔案管理員開啟）。</li>
+      <li>開啟「即時字幕翻譯」→ 按 <b>① 開啟主畫面</b> → 按 <b>① 翻譯服務：未啟用</b> 啟用。</li>
+      <li><b>② 讀字服務設定</b>：在無障礙設定中開啟「即時字幕翻譯－讀字服務」。</li>
+      <li><b>③ 播放資訊權限</b>：在通知存取中允許「即時字幕翻譯－播放資訊」。</li>
+      <li><b>④ 螢幕/聲音擷取授權</b>：按下去同意（每次電視重開機後需再授權一次）。</li>
+      <li><b>⑤ 懸浮字幕權限</b>：允許「顯示在其他應用程式上層」。</li>
+      <li><b>⑥ Gemini API Key</b>：到 <code>aistudio.google.com</code> → API Keys → Create API key（免費），把 Key 輸入 App 按儲存。Key 只存在這台電視，不用傳給任何人。</li>
+      <li>去 SmartTube 播一支英文字幕影片，畫面下方應出現繁體中文字幕；再播一支沒字幕的，約 25 秒後會切換語音翻譯。</li>
     </ol>
+    <div class="hint">字幕樣式跟隨系統字幕設定（設定→裝置偏好設定→無障礙→字幕）。Gemini 用量：App 內建每日上限 450 次（免費上限約 500 次/日，太平洋時間午夜重置），主畫面會顯示今日用量。</div>
   </div>
 
   <div class="card">
-    <h2>開啟後先這樣做</h2>
-    <ol>
-      <li>開啟 App 會先看到啟動畫面，標題寫「診斷版 1.0-diag6」。</li>
-      <li>按 <b>① 開啟診斷主畫面</b>。主畫面出現就照下面測試順序進行。</li>
-      <li>若按 ① 後主畫面沒出現、又回到啟動畫面，代表主程式啟動時崩潰——崩潰原因會直接顯示在啟動畫面上，拍照傳回即可，不用重裝。</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2>測試順序（主畫面）</h2>
-    <ol>
-      <li>按 <b>①</b> 確認懸浮字幕有出現（第一次會引導開啟「顯示在其他應用程式上方」）。</li>
-      <li>按 <b>②</b> 到無障礙設定，啟用「即時翻譯測試－讀字服務」。</li>
-      <li>去 YouTube 或 SmartTube，開英文字幕播 30 秒以上；再開日文字幕播 30 秒。</li>
-      <li>回來按 <b>③</b> 看播放資訊（第一次會引導允許通知存取；允許後播放時會自動記錄，不用切回來按）。</li>
-      <li>按 <b>④</b> 音訊測試 → 同意後立刻切換到影片播放（20 秒）。</li>
-      <li>按 <b>⑤</b> 畫面測試 → 切換到影片、讓字幕出現（6 秒後擷取一幀做英/日 OCR）。</li>
-      <li>按 <b>⑥</b> ML Kit 翻譯測試（首次會下載英/日模型，各約 30MB）。</li>
-      <li>按 <b>⑦</b> 顯示摘要報告（每項一行結果），拍照傳回這一頁就好；完整資料按 <b>⑨</b>。</li>
-      <li>懸浮窗太多時按 <b>⑩</b> 一次全部關閉；重測前按 <b>⑫</b> 清除舊紀錄。</li>
-    </ol>
-    <div class="hint">測試目的：確認 YouTube/SmartTube 的字幕文字與播放聲音能否被讀取，決定正式版的翻譯路徑。正式版只會在 YouTube/SmartTube 執行翻譯，Netflix 等其他 App 不啟動。所有測試只在本機記錄，不上傳任何資料，也不需要 Google API Key。</div>
+    <h2>診斷版（備用）</h2>
+    <a class="dl2" href="tv-subtitle-diag6.apk" download>⬇ 下載診斷版 1.0-diag6</a>
+    <div class="meta">正式版有問題時可用診斷版回報狀態。套件名稱 <code>com.lu.tvsub.test</code>，與正式版並存不衝突。</div>
   </div>
 </div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-  try {
-    new QRCode(document.getElementById("qrcode"), {
-      text: window.location.href,
-      width: 160, height: 160,
-      correctLevel: QRCode.CorrectLevel.M
-    });
-  } catch (e) {
-    document.getElementById("qrbox").style.display = "none";
-  }
-</script>
 </body>
 </html>
