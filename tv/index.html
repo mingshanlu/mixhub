@@ -3,55 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>即時字幕翻譯 - 下載</title>
+<title>即時字幕翻譯 2.0（桌機串流版）下載</title>
 <style>
-  body { background:#12121a; color:#e8eaf2; font-family:"Noto Sans TC",sans-serif; margin:0; padding:32px 20px; }
-  .wrap { max-width:860px; margin:0 auto; }
-  h1 { font-size:30px; }
-  .dl { display:block; background:#2e7d32; color:#fff; text-align:center; font-size:24px; padding:20px; border-radius:12px; text-decoration:none; margin:24px 0 12px; }
-  .dl:focus { outline:4px solid #a5d6a7; }
-  .dl2 { display:block; background:#37474f; color:#fff; text-align:center; font-size:18px; padding:14px; border-radius:12px; text-decoration:none; margin:12px 0; }
-  .meta { color:#9aa3b8; font-size:15px; line-height:1.7; word-break:break-all; }
-  .card { background:#1c1f2a; border-radius:12px; padding:20px 24px; margin:20px 0; }
-  li { margin:8px 0; line-height:1.6; }
-  .hint { color:#a5d6a7; }
-  code { background:#262a38; padding:2px 6px; border-radius:6px; }
+  body { font-family: sans-serif; background: #121218; color: #eee; margin: 0; padding: 32px 20px; }
+  .card { max-width: 640px; margin: 0 auto; background: #1c1c26; border-radius: 12px; padding: 28px; }
+  h1 { font-size: 24px; margin-top: 0; }
+  a.btn { display: block; background: #2e7d32; color: #fff; text-decoration: none; text-align: center;
+          font-size: 20px; padding: 16px; border-radius: 8px; margin: 16px 0; }
+  a.btn.secondary { background: #37474f; font-size: 16px; }
+  ol, ul { line-height: 1.7; }
+  .note { color: #bdbdbd; font-size: 14px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>即時字幕翻譯（正式版 1.2）</h1>
-  <p>在 YouTube / SmartTube 播放時即時顯示繁體中文字幕：有字幕時翻譯字幕文字，沒字幕時用 Gemini 語音翻譯（免費額度內）。只在 YouTube/SmartTube 播放時啟動，Netflix 等其他 App 不執行。</p>
-  <p>1.1 更新：繁簡轉換改用 OpenCC 詞彙級轉換（「頭髮、乾淨」這類詞不再轉錯，並套用台灣用詞）；繁中字幕預設顯示在原字幕上方，不會疊在一起，主畫面 ⑨ 可切換位置。</p>
+<div class="card">
+  <h1>即時字幕翻譯 2.0（桌機串流版）</h1>
+  <p>新架構：電視內錄播放聲音 → 串流到桌機辨識翻譯 → 繁體中文字幕回傳顯示。
+     支援 SmartTube、YouTube、Twitch 直播；中文內容自動跳過不翻譯；零 API 費用。</p>
+  <a class="btn" href="tv-subtitle-v20.apk">下載 2.0（Phase 1 串流驗證版）</a>
+  <p class="note">Phase 1 先驗證音訊串流與各 App 內錄相容性，字幕文字在 Phase 2/3 接上。</p>
 
-  <a class="dl" href="tv-subtitle-v12.apk" download>⬇ 下載正式版 1.2 APK</a>
-  <div class="meta">
-    版本 <b>1.2</b>　檔案大小 <b>27.4 MB</b>（27,384,264 bytes）<br>
-    套件名稱 <code>com.lu.tvsub</code>　支援 Android 10 以上（ARM 32/64 位元），可直接覆蓋安裝 1.0<br>
-    SHA-256 <code>8dfa2f3ae4c4668756c073a57f68b9d6def10cbcc48b72db5f63d358a0bccd81</code>
-  </div>
+  <h2>安裝與設定</h2>
+  <ol>
+    <li>桌機：雙擊 <b>D:\tv-translate-server\run.bat</b> 啟動後端（防火牆詢問時勾「私人網路」允許）。</li>
+    <li>桌機：在命令提示字元執行 <b>ipconfig</b>，記下 IPv4 位址。</li>
+    <li>電視：覆蓋安裝 2.0 後開啟 App，依序完成 ①啟用 ②前景偵測 ③通知存取 ④擷取授權 ⑤懸浮權限。</li>
+    <li>⑥ 輸入桌機 IP，看到「已連線」。</li>
+    <li>播放 SmartTube / Twitch / YouTube 影片，桌機視窗應每 2–3 秒印出一行 RMS。</li>
+  </ol>
 
-  <div class="card">
-    <h2>安裝與設定（照順序做一次）</h2>
-    <ol>
-      <li>下載 APK 安裝（瀏覽器或檔案管理員開啟）。已裝 1.0 的可直接覆蓋，設定和 API Key 都會保留。</li>
-      <li>開啟「即時字幕翻譯」→ 按 <b>① 開啟主畫面</b> → 按 <b>① 翻譯服務：未啟用</b> 啟用。</li>
-      <li><b>② 讀字服務設定</b>：在無障礙設定中開啟「即時字幕翻譯－讀字服務」。</li>
-      <li><b>③ 播放資訊權限</b>：在通知存取中允許「即時字幕翻譯－播放資訊」。</li>
-      <li><b>④ 螢幕/聲音擷取授權</b>：按下去同意（每次電視重開機後需再授權一次）。</li>
-      <li><b>⑤ 懸浮字幕權限</b>：允許「顯示在其他應用程式上層」。</li>
-      <li><b>⑥ Gemini API Key</b>：到 <code>aistudio.google.com</code> → API Keys → Create API key（免費），把 Key 輸入 App 按儲存。Key 只存在這台電視，不用傳給任何人。</li>
-      <li>去 SmartTube 播一支英文字幕影片（CC 要開著，選英文/日文原始字幕），畫面下方應出現繁體中文字幕；再播一支沒字幕的，約 25 秒後會切換語音翻譯。</li>
-      <li>繁中字幕和原字幕疊在一起時，回主畫面按 <b>⑨ 繁中字幕位置</b> 切換高度。</li>
-    </ol>
-    <div class="hint">1.2 更新：優先直接抓 YouTube 字幕檔翻譯並依播放進度同步（主畫面模式顯示「字幕檔翻譯」）；抓不到才退回畫面讀字/OCR，再沒有字幕才用 Gemini 語音。中文影片會自動判定不翻譯。API Key 改為按⑥跳出輸入框。字幕樣式跟隨系統字幕設定（設定→裝置偏好設定→無障礙→字幕）。Gemini 用量：App 內建每日上限 450 次（免費上限約 500 次/日，太平洋時間午夜重置），主畫面會顯示今日用量。</div>
-  </div>
+  <h2>Phase 1 驗收（每項 15 秒）</h2>
+  <ul>
+    <li>SmartTube：RMS 正常跳動。</li>
+    <li>Twitch 直播：RMS 跳動且持續切段。</li>
+    <li>官方 YouTube：若 RMS 一直 0.0000 且電視跳警告，代表該 App 封鎖內錄。</li>
+    <li>連續播放 10 分鐘：桌機統計的記憶體維持持平。</li>
+  </ul>
 
-  <div class="card">
-    <h2>診斷版（備用）</h2>
-    <a class="dl2" href="tv-subtitle-diag6.apk" download>⬇ 下載診斷版 1.0-diag6</a>
-    <div class="meta">正式版有問題時可用診斷版回報狀態。套件名稱 <code>com.lu.tvsub.test</code>，與正式版並存不衝突。</div>
-  </div>
+  <a class="btn secondary" href="tv-subtitle-v12.apk">舊版 1.2（字幕檔路線，備用）</a>
+  <a class="btn secondary" href="tv-subtitle-diag6.apk">診斷版 diag6（備用）</a>
 </div>
 </body>
 </html>
