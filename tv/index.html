@@ -1,47 +1,137 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>即時字幕翻譯 2.11（桌機串流版）下載</title>
-<style>
-  body { font-family: sans-serif; background: #121218; color: #eee; margin: 0; padding: 32px 20px; }
-  .card { max-width: 640px; margin: 0 auto; background: #1c1c26; border-radius: 12px; padding: 28px; }
-  h1 { font-size: 24px; margin-top: 0; }
-  a.btn { display: block; background: #2e7d32; color: #fff; text-decoration: none; text-align: center;
-          font-size: 20px; padding: 16px; border-radius: 8px; margin: 16px 0; }
-  a.btn.secondary { background: #37474f; font-size: 16px; }
-  ol, ul { line-height: 1.7; }
-  .note { color: #bdbdbd; font-size: 14px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電視即時字幕翻譯 v3.0 下載</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.3;
+    }
+    .ver {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    p {
+      margin: 0 0 20px;
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-block;
+      margin: 8px 0 28px;
+      padding: 18px 34px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #082f49;
+      font-size: 24px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn:hover,
+    .btn:focus {
+      background: var(--accent-hover);
+      outline: 4px solid #bae6fd;
+      outline-offset: 4px;
+      transform: scale(1.03);
+    }
+    h2 {
+      margin: 12px 0 12px;
+      font-size: 22px;
+    }
+    ol, ul {
+      margin: 0 0 20px;
+      padding-left: 26px;
+      font-size: 18px;
+      line-height: 1.75;
+      color: #e2e8f0;
+    }
+    .note {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      font-size: 16px;
+      color: var(--muted);
+    }
+    code {
+      color: #bae6fd;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+  </style>
 </head>
 <body>
-<div class="card">
-  <h1>即時字幕翻譯 2.11（桌機串流版）</h1>
-  <p>新架構：電視內錄播放聲音 → 串流到桌機辨識翻譯 → 繁體中文字幕回傳顯示。
-     支援 SmartTube、YouTube、Twitch 直播；中文內容自動跳過不翻譯；零 API 費用。</p>
-  <a class="btn" href="tv-subtitle-v211.apk">下載 2.11（換影片重置上下文版）</a>
-  <p class="note">Phase 1 先驗證音訊串流與各 App 內錄相容性，字幕文字在 Phase 2/3 接上。</p>
+  <main class="card">
+    <h1>電視即時字幕翻譯</h1>
+    <div class="ver">v3.0（Android TV / Google TV）</div>
+    <p>
+      支援連續 240ms 音訊串流、桌機滑動視窗＋LocalAgreement 辨識與雙層原地修正字幕。
+      若電視上裝有不同簽章金鑰的舊版 v2.10，首次升級請先解除安裝舊版再安裝 v3.0。
+    </p>
 
-  <h2>安裝與設定</h2>
-  <ol>
-    <li>桌機：雙擊 <b>D:\tv-translate-server\run.bat</b> 啟動後端（防火牆詢問時勾「私人網路」允許）。</li>
-    <li>桌機：在命令提示字元執行 <b>ipconfig</b>，記下 IPv4 位址。</li>
-    <li>電視：覆蓋安裝 2.11 後開啟 App，依序完成 ①啟用 ②前景偵測 ③通知存取 ④擷取授權 ⑤懸浮權限。</li>
-    <li>⑥ 按「自動搜尋桌機」，找到後會自動連線（搜尋不到再手動輸入 IP）。</li>
-    <li>播放 SmartTube / Twitch / YouTube 影片，桌機視窗應每 2–3 秒印出一行 RMS。</li>
-  </ol>
+    <a class="btn" href="./tv-subtitle-v3.0.apk" download>下載 APK（v3.0）</a>
 
-  <h2>Phase 1 驗收（每項 15 秒）</h2>
-  <ul>
-    <li>SmartTube：RMS 正常跳動。</li>
-    <li>Twitch 直播：RMS 跳動且持續切段。</li>
-    <li>官方 YouTube：若 RMS 一直 0.0000 且電視跳警告，代表該 App 封鎖內錄。</li>
-    <li>連續播放 10 分鐘：桌機統計的記憶體維持持平。</li>
-  </ul>
+    <h2>安裝步驟（電視瀏覽器）</h2>
+    <ol>
+      <li>用電視遙控器按下上方「<strong>下載 APK（v3.0）</strong>」。</li>
+      <li>下載完成後開啟 <code>tv-subtitle-v3.0.apk</code>，依畫面提示允許瀏覽器安裝未知來源 App。</li>
+      <li>安裝後開啟 App，依畫面完成權限與 ④ 擷取授權。</li>
+    </ol>
 
-  <a class="btn secondary" href="tv-subtitle-v12.apk">舊版 1.2（字幕檔路線，備用）</a>
-  <a class="btn secondary" href="tv-subtitle-diag6.apk">診斷版 diag6（備用）</a>
-</div>
+    <h2>v3.0 主要更新</h2>
+    <ul>
+      <li>連續 240ms 串流模式，避免切斷單字、降低首字延遲</li>
+      <li>雙層字幕：暫定譯文略淡先出，句尾到齊原地轉清晰最終譯文</li>
+      <li>僅在實際播放時觸發擷取自癒重建，並加入指數退避與執行緒安全鎖</li>
+      <li>桌機端自動相容舊版 v2.10 與新版 v3.0</li>
+    </ul>
+
+    <div class="note">
+      檔名：<code>tv-subtitle-v3.0.apk</code>（約 41 KB）｜套件：<code>com.lu.tvsub</code>｜版本：<code>3.0 (versionCode 15)</code><br>
+      SHA-256：<code>21931E3A45BE0B9F76539E6F7B314FCB533FA228D00F157A86DD8AFC79BE8A2A</code>
+    </div>
+  </main>
 </body>
 </html>
